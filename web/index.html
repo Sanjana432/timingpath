@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>TimingPath · Static timing analysis</title>
+  <link rel="stylesheet" href="/style.css">
+  <script src="/app.js" type="module"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to timing workspace</a>
+  <header><a href="/" aria-label="TimingPath home">TimingPath</a><span>Digital design</span></header>
+  <main id="main">
+    <section class="intro" aria-labelledby="title">
+      <h1 id="title">Static timing analysis</h1>
+      <p>Trace the longest signal path through a circuit and see which gates lose timing margin after a delay change.</p>
+    </section>
+    <div class="workspace">
+      <form id="run" class="panel controls" aria-label="Timing inputs">
+        <h2>Timing inputs</h2>
+        <label for="clock">Clock period <span>ps</span></label>
+        <input id="clock" type="number" min="1" max="1000000000" value="120" required>
+        <label for="gate">Gate to change</label>
+        <select id="gate"><option value="">Compare without a change</option></select>
+        <label for="delay">Candidate gate delay <span>ps</span></label>
+        <input id="delay" type="number" min="0" max="1000000000" value="45" required>
+        <label for="circuit">Circuit description</label>
+        <textarea id="circuit" rows="13" spellcheck="false" maxlength="40000" aria-describedby="format" required></textarea>
+        <p id="format" class="hint"></p>
+        <div class="controls-actions"><button type="submit">Analyze timing</button><button type="button" id="example" class="outline">Restore example</button></div>
+        <p id="status" role="status" aria-live="polite">Loading the sample circuit…</p>
+      </form>
+      <section id="results" aria-label="Timing results" aria-busy="true">
+        <div class="summary" id="metrics" aria-label="Timing summary"></div>
+        <section class="panel paths" aria-labelledby="path-title">
+          <div class="panel-heading"><h2 id="path-title">Critical paths</h2><p>Both bars use the same delay scale.</p></div>
+          <div id="path-body" class="path-body"></div>
+        </section>
+        <section class="panel nodes" aria-labelledby="node-title">
+          <div class="panel-heading"><h2 id="node-title">Node timing</h2><p>Candidate arrival and required times, with slack from both runs. All values are in picoseconds.</p></div>
+          <div class="table-scroll" tabindex="0" role="region" aria-label="Scrollable timing results">
+            <table><thead><tr><th scope="col">Node</th><th scope="col">Arrival</th><th scope="col">Required</th><th scope="col">Baseline slack</th><th scope="col">Candidate slack</th></tr></thead><tbody id="node-body"></tbody></table>
+          </div>
+        </section>
+      </section>
+    </div>
+  </main>
+</body>
+</html>
