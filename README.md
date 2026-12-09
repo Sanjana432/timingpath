@@ -59,3 +59,5 @@ node --check web/app.js
 ```
 
 The tests exercise both the Java timing engine and the running HTTP service. They cover negative slack, a critical-path change, disconnected components, malformed circuits, and oversized requests.
+
+[Engineering walkthrough](ENGINEERING.md) covers a reproducible comparison, the expected evidence, and the model boundary.
